@@ -61,11 +61,22 @@ export interface ClipSpaceContext {
   color?: string;
   attachmentsDir?: string;
   active: boolean;
+  // The host sends null in place of an empty list: a Space whose root holds
+  // no documents reports docs: null. currentSpace fills them in.
+  folders: string[] | null;
+  templates: string[] | null;
+  docs: string[] | null;
+  databases: ClipDatabaseContext[] | null;
+}
+
+// ClipSpace is a Space as currentSpace hands it out: the null lists of
+// ClipSpaceContext filled in, so every reader sees a list.
+export type ClipSpace = Omit<ClipSpaceContext, 'folders' | 'templates' | 'docs' | 'databases'> & {
   folders: string[];
   templates: string[];
   docs: string[];
   databases: ClipDatabaseContext[];
-}
+};
 
 export interface ClipContextResult {
   version: string;
