@@ -18,7 +18,7 @@ import type {
   ClipDatabaseContext,
   ClipMode,
   ClipSaveParams,
-  ClipSpaceContext,
+  ClipSpace,
   ClipTemplate,
   ExecuteClipProgress,
   ExecuteClipResponse,
@@ -221,12 +221,22 @@ function currentTemplate(): ClipTemplate {
   );
 }
 
-function currentSpace(): ClipSpaceContext | undefined {
-  return (
+function currentSpace(): ClipSpace | undefined {
+  const sp =
     state.context?.spaces.find((s) => s.id === state.spaceId) ||
     state.context?.spaces.find((s) => s.active) ||
-    state.context?.spaces[0]
-  );
+    state.context?.spaces[0];
+  if (!sp) return undefined;
+  // The host sends null, not [], for a list it has nothing to put in: a Space
+  // whose root holds no documents reports docs: null. Fill them in here, so
+  // that every reader of a Space, currentDatabase included, sees a list.
+  return {
+    ...sp,
+    docs: sp.docs ?? [],
+    folders: sp.folders ?? [],
+    templates: sp.templates ?? [],
+    databases: sp.databases ?? [],
+  };
 }
 
 function currentDatabase(): ClipDatabaseContext | undefined {
