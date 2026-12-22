@@ -1,6 +1,6 @@
 {
   "name": "arcmd-clipper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Web clipper browser extension for ArcMD — save web pages, highlights, and localized images to your local ArcMD spaces and databases as clean Markdown.",
   "type": "module",
